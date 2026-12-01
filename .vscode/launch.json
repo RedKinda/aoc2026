@@ -5,6 +5,21 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Debug executable 'aoc'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=aoc"
+                ]
+            },
+            "args": [],
+            "initCommands": [
+                "command script import ${workspaceFolder}/.vscode/lldb_big_arrays.py"
+            ]
+        },
+        {
             "name": "Debug unit tests in library 'aoc'",
             "type": "lldb",
             "request": "launch",
@@ -13,18 +28,6 @@
                     "test"
                 ]
             }
-        },
-        {
-            "name": "Debug executable 'aoc'",
-            "type": "lldb",
-            "request": "launch",
-            "cargo": {
-                "args": [
-                    "run",
-                    "--bin=aoc"
-                ]
-            },
-            "args": []
         },
         {
             "name": "Debug unit tests in executable 'aoc'",

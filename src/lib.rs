@@ -9,7 +9,7 @@ pub fn main() {
     let sample_result = run(sample_input.as_str());
     println!("Sample result day {}{}: {}", DAY, PART, sample_result);
     if sample_result != SAMPLE_OUTPUT {
-        println!(
+        panic!(
             "Sample result {} does not match expected {}",
             sample_result, SAMPLE_OUTPUT
         );
