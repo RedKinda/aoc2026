@@ -94,10 +94,6 @@ pub fn runsimdslow(inp: &str) -> i64 {
                 .unwrap_unchecked()
         };
 
-        // let mut tmp = ['z' as u8; 64];
-        //     tmp[..inp_len % 64].copy_from_slice(&inp_bytes[i * 64..i * 64 + inp_len % 64]);
-        //     tmp
-
         let arr = convert(slice);
 
         for mut new_num in arr {
@@ -179,7 +175,16 @@ pub fn run(inp: &str) -> i64 {
         let offset = (full_chunks * 64).saturating_sub(1);
         let slice = {
             let mut slice_filled = ['z' as u8; 64];
-            slice_filled[..inp_len % 64 + 1].copy_from_slice(&inp_bytes[offset..]);
+            // slice_filled[..inp_len % 64 + 1].copy_from_slice(&inp_bytes[offset..]);
+            unsafe {
+                let n = inp_len % 64 + 1;
+                core::ptr::copy_nonoverlapping(
+                    inp_bytes.as_ptr().add(offset),
+                    slice_filled.as_mut_ptr(),
+                    n,
+                );
+            }
+
             slice_filled
         };
 
@@ -192,15 +197,17 @@ pub fn run(inp: &str) -> i64 {
         loops += bitmask.count_ones() as usize;
 
         // remainder is the last letter
-        let last_letter = inp_bytes[inp_len - 1];
-        match last_letter {
-            b'r' => 0,
-            b'o' => 1,
-            b'y' => 2,
-            b'g' => 3,
-            b'b' => 4,
-            b'v' => 5,
-            _ => unreachable!(),
+        unsafe {
+            let last_letter = inp_bytes.get_unchecked(inp_len - 1);
+            match last_letter {
+                b'r' => 0,
+                b'o' => 1,
+                b'y' => 2,
+                b'g' => 3,
+                b'b' => 4,
+                b'v' => 5,
+                _ => std::hint::unreachable_unchecked(),
+            }
         }
     };
 
