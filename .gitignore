@@ -2,3 +2,5 @@
 input/
 scraper.py
 exploding.rs
+perf.data*
+profile.json.gz
