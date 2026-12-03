@@ -5,7 +5,6 @@ pub const SAMPLE_OUTPUT: i64 = 6;
 pub fn run(inp: &str) -> i64 {
     let line_len = inp.find('\n').unwrap();
     let lines = inp.chars().filter(|c| *c != '\n').collect::<Vec<char>>();
-    let line_count = lines.len() / line_len;
 
     let lookup = |x: usize, y: usize| -> bool {
         {
@@ -18,13 +17,13 @@ pub fn run(inp: &str) -> i64 {
 
     let mut res = HashSet::new();
 
-    for x1 in 0..line_count {
+    for x1 in 0..line_len {
         for y1 in 0..line_len {
             if !lookup(x1, y1) {
                 continue;
             }
 
-            for x2 in x1..line_count {
+            for x2 in x1..line_len {
                 for y2 in y1..line_len {
                     if x1 == x2 && y1 == y2 {
                         continue;
