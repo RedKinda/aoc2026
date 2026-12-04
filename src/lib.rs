@@ -1,9 +1,9 @@
 #![feature(portable_simd)]
-pub mod b03;
-pub use b03::{run, SAMPLE_OUTPUT};
-pub const DAY: &str = "03";
+pub mod b04;
+pub use b04::{run, SAMPLE_OUTPUT};
+pub const DAY: &str = "04";
 pub const PART: &str = "b";
-pub const INPUT: &str = include_str!("../input/03.txt");
+pub const INPUT: &str = include_str!("../input/04.txt");
 
 pub fn main() {
     let sample_input = std::fs::read_to_string(format!("input/{}_sample.txt", DAY)).unwrap();
