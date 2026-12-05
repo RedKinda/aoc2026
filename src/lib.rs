@@ -18,9 +18,9 @@ pub fn main() {
     }
 
     let inp = std::fs::read_to_string(format!("input/{}.txt", DAY)).unwrap();
-    let result = run(inp.as_str());
-    println!("Result day {}{}: {}", DAY, PART, result);
-    // for i in 0..1000000000 {
-    //     run(inp.as_str());
-    // }
+    // let result = run(inp.as_str());
+    // println!("Result day {}{}: {}", DAY, PART, result);
+    for i in 0..1000 {
+        run(inp.as_str());
+    }
 }

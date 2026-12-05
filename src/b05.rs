@@ -9,6 +9,25 @@ enum Op {
     Octal,           // move to octal representation then treat as decimal
     Backspace,       // remove the last digit
 }
+impl PartialEq for Op {
+    fn eq(&self, other: &Self) -> bool {
+        self.ord_num() == other.ord_num()
+    }
+}
+
+impl Eq for Op {}
+
+impl PartialOrd for Op {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        self.ord_num().partial_cmp(&other.ord_num())
+    }
+}
+
+impl Ord for Op {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.ord_num().cmp(&other.ord_num())
+    }
+}
 
 impl Op {
     fn apply(&self, num: u64) -> u64 {
@@ -70,6 +89,17 @@ impl Op {
             }
         }
     }
+
+    fn ord_num(&self) -> u8 {
+        match self {
+            Op::Div(_) => 0,
+            Op::Octal => 1,
+            Op::Replace(_, _) => 2,
+            Op::Mul(_) => 3,
+            Op::Append(_) => 4,
+            Op::Backspace => 5,
+        }
+    }
 }
 
 fn iter_ops(
@@ -78,7 +108,7 @@ fn iter_ops(
     ops: &Vec<Op>,
     dp_contains_or_insert: &mut dyn FnMut(u64, u64) -> bool,
 ) {
-    for op in ops {
+    for op in ops.iter() {
         let new_num = op.apply(num);
         if dp_contains_or_insert(new_num, depth + 1) {
             iter_ops(new_num, depth + 1, ops, dp_contains_or_insert);
@@ -87,7 +117,8 @@ fn iter_ops(
 }
 
 pub fn run(inp: &str) -> i64 {
-    let ops = inp.split(' ').map(Op::from_str).collect::<Vec<_>>();
+    let mut ops = inp.split(' ').map(Op::from_str).collect::<Vec<_>>();
+    ops.sort();
 
     // find all reachable numbers with at most 3 button presses
     // using dp
