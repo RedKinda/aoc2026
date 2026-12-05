@@ -7,8 +7,7 @@ pub fn run(inp: &str) -> i64 {
 
     'lines: for line in inp.lines() {
         'inscount: for inscount in 1..line.len() + 1 {
-            let instructions = unsafe { instructions.get_unchecked_mut(..inscount) };
-            instructions.fill('*');
+            let instructions = &mut instructions[..inscount];
 
             for window in line.as_bytes().chunks(inscount) {
                 for i in 0..window.len() {
@@ -16,16 +15,13 @@ pub fn run(inp: &str) -> i64 {
                         continue;
                     }
 
-                    unsafe {
-                        if instructions.get_unchecked(i) == &'*' {
-                            let s = instructions.get_unchecked_mut(i);
-                            *s = window[i] as char;
-                            continue;
-                        }
+                    if instructions[i] == '*' {
+                        instructions[i] = window[i] as char;
+                        continue;
+                    }
 
-                        if instructions.get_unchecked(i) == &(window[i] as char) {
-                            continue;
-                        }
+                    if instructions[i] == window[i] as char {
+                        continue;
                     }
 
                     // if we reach here, its a conflict and we need to up the inscount
